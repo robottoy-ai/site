@@ -21,7 +21,7 @@
   /* "Wake it up". One fixed stage, scrolled like a film.
      Night: the toy is asleep and the pointer is a torch. A circle of daylight opens from the toy and wakes it.
      Day: its senses, shown inside the kind of panels our lab uses. The studio parts in the middle onto a living room.
-     Then the machine under the fur, the other bodies, and the waitlist. One committed look: warm night, cream day, one orange. */
+     Then the machine under the fur, the penguin talking and flapping, and the waitlist. One committed look: warm night, cream day, one orange. */
   :root {
     --night: #0E0C0A; --night-2: #1C1815; --night-line: rgba(255,244,230,.10);
     --cream: #ECE5DC; --cream-hi: #F6F2EC; --cream-lo: #DED4C7;
@@ -74,12 +74,13 @@
   /* ---- the penguin ---- */
   #shadow { position: absolute; z-index: 5; left: 0; top: 0; border-radius: 50%; pointer-events: none; will-change: transform;
     background: radial-gradient(ellipse at center, rgba(20,12,6,.55) 0%, rgba(20,12,6,.22) 45%, transparent 70%); }
-  #pg { position: absolute; z-index: 6; left: 0; top: 0; will-change: transform; transform-origin: 48.54% 89.95%; }
+  #pg { position: absolute; pointer-events: none; z-index: 6; left: 0; top: 0; will-change: transform; transform-origin: 48.54% 89.95%; }
   #fx { position: absolute; z-index: 7; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
   #fx .g { stroke: var(--accent); fill: none; stroke-width: 1.2; }
   #fx text { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; fill: var(--accent); }
   #say { position: absolute; z-index: 8; left: 0; top: 0; transform: translate(-50%, -100%); pointer-events: none; opacity: 0; transition: opacity .25s; }
   #say.on { opacity: 1; }
+  #say.lt span { background: var(--cream-hi); color: var(--ink); }
   #say span { display: block; background: var(--ink); color: var(--cream-hi); padding: 10px 16px 11px; border-radius: 18px 18px 18px 4px;
     font-size: clamp(15px, 1.35vw, 20px); letter-spacing: -.01em; white-space: nowrap; }
   #chip { position: absolute; z-index: 8; left: 0; top: 0; pointer-events: none; opacity: 0; background: rgba(14,10,7,.72); color: var(--moon);
@@ -104,18 +105,17 @@
   #dim::before { top: 0; } #dim::after { bottom: 0; }
   #dim b { position: absolute; left: -9px; top: 50%; transform: translate(-100%, -50%) rotate(-90deg); transform-origin: 100% 50%; white-space: nowrap; font: 500 11px/1 var(--mono); letter-spacing: .08em; color: var(--ink); background: #b9ad9f; padding: 4px 6px; }
 
-  /* ---- bodies: one cloud of down, three shapes ---- */
-  #bodies { z-index: 10; visibility: hidden; background: radial-gradient(ellipse 46% 16% at 50% 82%, #2B221B 0%, transparent 72%), var(--night); }
+  /* ---- the stage: a cloud of down gathers into the penguin, then it talks and flaps ---- */
+  #bodies { z-index: 9; visibility: hidden; background: radial-gradient(ellipse 46% 16% at 50% 82%, #2B221B 0%, transparent 72%), var(--night); }
   #pc { position: absolute; inset: 0; width: 100%; height: 100%; }
   #tags { position: absolute; left: 0; right: 0; bottom: 5vh; display: flex; justify-content: center; gap: clamp(18px, 6vw, 96px); color: var(--moon); }
-  .tag { text-align: center; white-space: nowrap; transition: opacity .5s; opacity: .3; }
+  .tag { background: none; border: 0; padding: 6px 10px; color: inherit; font: inherit; cursor: pointer; text-align: center; white-space: nowrap; transition: opacity .5s; opacity: .3; }
   .tag.on { opacity: 1; }
   .tag b { display: block; font-size: clamp(15px, 1.5vw, 22px); font-weight: 500; letter-spacing: -.02em; }
   .tag.on b::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 9px; vertical-align: middle; }
   .tag span { display: block; margin-top: 5px; color: var(--moon-2); }
   .ember { position: absolute; left: 0; top: 0; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; will-change: transform, opacity;
     background: radial-gradient(circle, #FFE7C2 0%, #F9A45C 8%, rgba(242,84,27,.55) 20%, rgba(242,84,27,.13) 46%, transparent 70%); }
-  #soul::after { content: "the mind"; position: absolute; left: 62%; top: 30%; white-space: nowrap; font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #F9A45C; }
   #ember0 { z-index: 7; opacity: 0; }
   #blow { position: absolute; left: 5vw; bottom: 5.4vh; color: var(--moon-2); }
 
@@ -166,10 +166,6 @@
   .pcard .t { position: absolute; left: 16px; right: 16px; top: 15px; display: flex; justify-content: space-between; color: var(--moon-2); font-size: 10px; }
   .pcard .b { position: absolute; left: 16px; bottom: 14px; font-size: clamp(19px, 2vw, 30px); font-weight: 500; letter-spacing: -.03em; }
   .pcard .b em { display: block; font-size: .62em; color: var(--moon-2); }
-  #pick { margin: 24px auto 0; display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; }
-  #pick span { color: var(--ink-2); margin-right: 6px; }
-  #pick button { cursor: pointer; background: none; border: 1px solid rgba(23,19,15,.3); color: var(--ink); font: 500 14px var(--sans); padding: 8px 14px; border-radius: 99px; transition: background .2s, color .2s; }
-  #pick button.on { background: var(--ink); color: var(--cream-hi); border-color: var(--ink); }
   #wait { margin-top: 12px !important; }
 
   /* ---- waitlist ---- */
@@ -304,20 +300,17 @@
       <div id="dim"><b>23 CM · 643 G</b></div>
       <div class="co l" style="--x:.335;--y:.222" data-x="0"><b>2 eyes · 4.45 cm apart</b></div>
       <div class="co" style="--x:.565;--y:.235" data-x=".60"><b>Head</b></div>
-      <div class="co" style="--x:.60;--y:.385" data-x=".66"><b>Wings</b></div>
+      <div class="co" style="--x:.60;--y:.385" data-x=".66"><b>Flippers</b></div>
       <div class="co" style="--x:.625;--y:.615" data-x=".72"><b>Hips</b></div>
       <div class="co" style="--x:.61;--y:.725" data-x=".78"><b>Knees</b></div>
     </div>
   </div>
 
   <div id="bodies" class="layer">
-    <canvas id="pc" role="img" aria-label="A cloud of grey down takes the shape of a penguin chick, then a capybara, then a dog. A small warm light moves from one to the next."></canvas>
-    <div id="soul" class="ember"></div>
+    <canvas id="pc" role="img" aria-label="A cloud of grey down gathers into the penguin chick. Then it talks."></canvas>
     <div id="blow" class="mono">Move through it. It is only down.</div>
     <div id="tags">
-      <div class="tag on"><b>Penguin</b><span class="mono">23 cm · 643 g · walking</span></div>
-      <div class="tag"><b>Capybara</b><span class="mono">33 cm · 495 g · walking in the lab</span></div>
-      <div class="tag"><b>Dog</b><span class="mono">next</span></div>
+      <button class="tag on" id="bTalk" type="button"><b>Make it talk</b><span class="mono">about 0.35 s a sentence</span></button>
     </div>
   </div>
 
@@ -328,17 +321,12 @@
       <div class="sc sc0"><div class="eyes2"><i></i><i></i></div><h3>First it <em>sees.</em></h3><div class="mono">Two eyes, 4.45 cm apart, so it knows how far things are</div></div>
       <div class="sc sc1"><div class="bars" id="bars"></div><h3>Then it <em>hears.</em></h3><div class="mono">A bang, a voice, its name</div></div>
       <div class="sc sc2"><div class="ringw" id="ringw"><div class="ember"></div></div><h3>It <em>decides.</em></h3><div class="mono">1 of 24 things it can do · 1 safety check before it moves</div></div>
-      <div class="sc sc3"><div class="said">Oh! What was that?</div><div class="mot"><span style="--i:0">head</span><span style="--i:1">wings</span><span style="--i:2">hips</span><span style="--i:3">knees</span></div><div class="mono">It answers in about 0.35 s per sentence and moves its 8 motors</div></div>
+      <div class="sc sc3"><div class="said">Oh! What was that?</div><div class="mot"><span style="--i:0">head</span><span style="--i:1">flippers</span><span style="--i:2">hips</span><span style="--i:3">knees</span></div><div class="mono">It answers in about 0.35 s per sentence and moves its 8 motors</div></div>
       <div class="steps"><button type="button"><i></i>1 · Sees</button><button type="button"><i></i>2 · Hears</button><button type="button"><i></i>3 · Decides</button><button type="button"><i></i>4 · Answers</button></div>
     </div>
   </div>
 
   <div id="people" class="layer">
-    <div id="prow">
-      <figure class="pcard"><img class="cr" src="assets/b0.jpg" alt="The penguin"><div class="t mono"><span>01</span><span>Photo to come</span></div><figcaption class="b">On a shoulder<em>Penguin</em></figcaption></figure>
-      <figure class="pcard"><img class="cr" src="assets/b1.jpg" alt="The capybara" style="height:54%"><div class="t mono"><span>02</span><span>Photo to come</span></div><figcaption class="b">On the sofa<em>Capybara</em></figcaption></figure>
-      <figure class="pcard"><img class="cr" src="assets/b2.jpg" alt="The dog"><div class="t mono"><span>03</span><span>Photo to come</span></div><figcaption class="b">Out for a walk<em>Dog</em></figcaption></figure>
-    </div>
   </div>
 
   <aside class="panel" id="pl" aria-label="What the penguin senses on this page">
@@ -379,25 +367,20 @@
   <section class="ch insidec" data-a="9.0" data-b="10.45">
     <h2>Fur outside. <em>A real machine inside.</em></h2>
     <p>Under the plush there is a printed frame, motors at every joint and a small computer that runs the whole animal.</p>
-    <ul class="parts"><li><b>8</b><span>motors: head, wings, hips, knees</span></li><li><b>2</b><span>eyes that see the room</span></li><li><b>24</b><span>things it can decide to do</span></li><li><b>1</b><span>safety check before every move</span></li></ul>
+    <ul class="parts"><li><b>8</b><span>motors: head, flippers, hips, knees</span></li><li><b>2</b><span>eyes that see the room</span></li><li><b>24</b><span>things it can decide to do</span></li><li><b>1</b><span>safety check before every move</span></li></ul>
     <div class="note mono">The picture is an illustration. The frame we print looks different.</div>
   </section>
   <section class="ch bodiesc" data-a="10.8" data-b="12.6">
-    <h2>One mind. <em>Any body.</em></h2>
-    <p>The mind is not tied to the penguin. The same one already walks a capybara in our lab, and a dog is next.</p>
+    <h2>It talks. <em>Its beak moves with every word.</em></h2>
+    <p>Ask it something and it answers out loud, in its own small voice.</p>
   </section>
   <section class="ch filmh" data-a="12.8" data-b="13.3">
     <h2>Watch it <em>think.</em></h2>
     <p>One moment, slowed down: what happens between a noise and its answer.</p>
   </section>
-  <section class="ch peoplec" data-a="14.35" data-b="15.7">
-    <h2>Small enough <em>to carry.</em></h2>
-    <p>The penguin is 23 cm tall and weighs 643 g, about as much as a small bag of rice. It goes where you go.</p>
-  </section>
-  <section class="ch soonc" data-a="16.15" data-b="19">
+  <section class="ch soonc" data-a="14.85" data-b="19">
     <h2>Be there when <em>it wakes.</em></h2>
     <p id="soonp">We're still building it. Leave your email and we'll tell you when the first ones are ready.</p>
-    <div id="pick" role="radiogroup" aria-label="Which one would you want first?"><span class="mono">I'd want the</span><button type="button" role="radio" aria-checked="true" class="on">Penguin</button><button type="button" role="radio" aria-checked="false">Capybara</button><button type="button" role="radio" aria-checked="false">Dog</button></div>
     <form id="wait" novalidate action="https://assets.mailerlite.com/jsonp/2797113/forms/204187385421891040/subscribe" method="post" target="_blank"><input id="email" name="fields[email]" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email"><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button type="submit">Notify me</button></form>
     <div id="done" role="status"></div>
     <div class="small mono" id="smallp">One email, when it's ready. Nothing else.</div>
@@ -405,8 +388,8 @@
 
   <nav id="nav" aria-label="Chapters">
     <button class="wm" data-go="0" type="button">robottoy</button>
-    <button class="lk" data-go="2.8" type="button">Senses</button><button class="lk" data-go="7.7" type="button">Home</button><button class="lk" data-go="10.1" type="button">Inside</button><button class="lk" data-go="11.1" type="button">Bodies</button><button class="lk" data-go="13.9" type="button">Film</button>
-    <button class="cta" data-go="16.9" type="button">Get notified</button>
+    <button class="lk" data-go="2.8" type="button">Senses</button><button class="lk" data-go="7.7" type="button">Home</button><button class="lk" data-go="10.1" type="button">Inside</button><button class="lk" data-go="11.4" type="button">Moves</button><button class="lk" data-go="13.9" type="button">Film</button>
+    <button class="cta" data-go="15.6" type="button">Get notified</button>
   </nav>
 </div>
 
@@ -417,14 +400,14 @@
   const sm = (t) => t * t * (3 - 2 * t), seg = (p, a, b) => clamp((p - a) / (b - a)), ss = (p, a, b) => sm(seg(p, a, b));
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const COARSE = matchMedia('(pointer: coarse)').matches;
-  const END = 16.9;
-  const STOPS = [['night', 0], ['awake', 1.65], ['sees', 2.8], ['hears', 3.9], ['feels', 5.0], ['home', 7.7], ['inside', 10.1], ['bodies', 11.1], ['film', 13.9], ['carried', 15.2], ['soon', 16.9]];
+  const END = 15.6;
+  const STOPS = [['night', 0], ['awake', 1.65], ['sees', 2.8], ['hears', 3.9], ['feels', 5.0], ['home', 7.7], ['inside', 10.1], ['talks', 11.4], ['film', 13.9], ['soon', 15.6]];
   // the penguin picture: width/height, where its feet, crown, middle and eyes sit inside it
   const PA = .8667, FEET = .8995, TOP = .0967, BODY = FEET - TOP, CXU = .4854, EYEU = .4566, EYEV = .235;
   const film = $('#film'), track = $('#track'), pg = $('#pg'), day = $('#day'), night = $('#night'), room = $('#room'), inside = $('#inside'),
     bodies = $('#bodies'), soon = $('#soon'), shadow = $('#shadow'), mark = $('#mark'), sayEl = $('#say'), chip = $('#chip'),
     ringl = $('#ringl'), lnL = $('#lnL'), lnR = $('#lnR'), rollin = $('#rollin'), roll = $('#roll'), pl = $('#pl'), pr = $('#pr'),
-    floor = $('#floor'), fctx = floor.getContext('2d'), soul = $('#soul'), pc = $('#pc'), filmc = $('#filmc'), scr = $('#scr'), people = $('#people'), prow = $('#prow'), ember0 = $('#ember0');
+    floor = $('#floor'), fctx = floor.getContext('2d'), pc = $('#pc'), filmc = $('#filmc'), scr = $('#scr'), people = $('#people'), ember0 = $('#ember0');
   const chs = $$('.ch').map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
   let VW = 1, VH = 1, AS = 1, MOB = false, p = 0, pT = 0, CH0 = 1, CW0 = 1, K = [];
 
@@ -450,6 +433,7 @@
     K.push([6.75, w0.x / VW, w0.y / VH, w0.hpx / VH], [8.35, w1.x / VW, w1.y / VH, w1.hpx / VH]);
   }
   function pose(q) {
+    if (q > 10 && q < 13) return [.5, BFY / VH, BU / VH];   // the stage: it stands exactly where the down gathered
     if (q > 10) {                                  // the waitlist: it peeks over the wordmark
       const r = mark.getBoundingClientRect();
       return MOB ? [.5, (r.top + r.height * .52) / VH, .30] : [.79, (r.top + r.height * .58) / VH, .40];
@@ -467,7 +451,8 @@
   varying vec2 v;
   uniform sampler2D uImg, uData, uTouch;
   uniform vec2 uLook, uLight;
-  uniform float uBreath, uLid, uNight, uDusk, uTorch;
+  uniform float uBreath, uLid, uNight, uDusk, uTorch, uBeak;
+  uniform vec2 uFlap;
   const vec2 PX = vec2(923., 1065.);
   vec2 lid(vec2 uv, vec2 e, float k){
     vec2 d = (uv - e) * PX; float R = 46., rx = 21., ry = 23.;
@@ -475,6 +460,19 @@
     if (ax < R && ay < R) { float open = ry * k * sqrt(max(0., 1. - (ax / rx) * (ax / rx))); d.y = (d.y < 0. ? -1. : 1.) * mix(open, R, ay / R); }
     return e + d / PX;
   }
+  // a flipper swings out and up about the shoulder. x,y: where this pixel was before the swing; z: how much flipper is there
+  vec3 flip(vec2 p, vec2 s, vec2 tp, float ang){
+    vec2 q = (p - s) * PX, a = (tp - s) * PX; float L = length(a); a /= L;
+    float c = cos(ang), n = sin(ang); vec2 o = vec2(q.x * c + q.y * n, -q.x * n + q.y * c) / (1. - .1 * abs(ang));
+    float t = dot(o, a);
+    float w = (1. - smoothstep(46., 64., length(o - a * clamp(t, 0., L * 1.1)))) * smoothstep(-20., 30., t);
+    return vec3(s + o / PX, w);
+  }
+  float cap(vec2 p, vec2 s, vec2 tp){
+    vec2 q = (p - s) * PX, a = (tp - s) * PX; float L = length(a); a /= L;
+    float t = dot(q, a); return (1. - smoothstep(50., 70., length(q - a * clamp(t, 0., L * 1.1)))) * smoothstep(.12, .42, t / L);
+  }
+  const vec2 SL = vec2(.190, .440), TL = vec2(.094, .635), SR = vec2(.692, .440), TR = vec2(.771, .663);
   void main(){
     vec2 uv = v;
     vec3 d = texture2D(uData, uv).rgb;
@@ -486,7 +484,21 @@
     uv -= uLook * vec2(.029, .012) * d.g;                         // the head turns
     uv -= uLook * vec2(.0056, .001) * d.r;
     uv = lid(uv, vec2(.3662, .2366), uLid); uv = lid(uv, vec2(.5471, .2338), uLid);
+    // the lower beak drops; the gap is the dark inside of the mouth
+    float mo = 0., bt = (uv.x - .4539) / .060;
+    if (abs(bt) < 1.) { float pf = 1. - bt * bt, y0 = .2731 + .0077 * pf, O = uBeak * .016 * pf, dy = uv.y - y0;
+      if (dy > 0.) { float dd = dy - O * (1. - smoothstep(.022, .052, dy)); mo = smoothstep(0., .0025, -dd) * smoothstep(0., .003, dy); uv.y = y0 + max(dd, 0.); } }
     vec3 col = texture2D(uImg, uv).rgb; float a = texture2D(uData, uv).b;
+    if (uFlap.x + uFlap.y > .002) {
+      vec2 off = uv - v, e = (v - vec2(.463, .62)) / vec2(.255, .285); float out_ = smoothstep(.86, 1.04, dot(e, e));
+      // the resting flipper leaves: outside the body it clears, over the body the fur stays
+      a *= 1. - out_ * max(cap(v, SL, TL) * smoothstep(0., .08, uFlap.x), cap(v, SR, TR) * smoothstep(0., .08, uFlap.y));
+      vec3 fl = flip(v, SL, TL, uFlap.x * .62), fr = flip(v, SR, TR, -uFlap.y * .62);
+      float al = fl.z * texture2D(uData, fl.xy + off).b, ar = fr.z * texture2D(uData, fr.xy + off).b;
+      col = mix(col, texture2D(uImg, fl.xy + off).rgb, al); a = max(a, al);
+      col = mix(col, texture2D(uImg, fr.xy + off).rgb, ar); a = max(a, ar);
+    }
+    col = mix(col, vec3(.13, .035, .04) * (.5 + .5 * smoothstep(.0, .012, uv.y - .2731)), mo);
     a = mix(a, smoothstep(.14, .96, a), max(uDusk, uNight));       // no pale fringe against a dark room
     float edge = 1. - smoothstep(0., .40, max(d.r, d.g));
     float tl = smoothstep(uTorch, 0., length((v - uLight) * vec2(.8667, 1.)));
@@ -514,7 +526,7 @@
     const pr0 = gl.createProgram(); gl.attachShader(pr0, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr0, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr0); gl.useProgram(pr0);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr0, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ['uImg', 'uData', 'uTouch', 'uLook', 'uLight', 'uBreath', 'uLid', 'uNight', 'uDusk', 'uTorch']) U[n] = gl.getUniformLocation(pr0, n);
+    for (const n of ['uImg', 'uData', 'uTouch', 'uLook', 'uLight', 'uBreath', 'uLid', 'uNight', 'uDusk', 'uTorch', 'uBeak', 'uFlap']) U[n] = gl.getUniformLocation(pr0, n);
     gl.uniform1i(U.uImg, 0); gl.uniform1i(U.uData, 1); gl.uniform1i(U.uTouch, 2);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     Promise.all([load('assets/pg.jpg'), load('assets/pgd.png')]).then(([im, da]) => {
@@ -536,7 +548,7 @@
     ptr.over = pgLive && overPenguin(u, v);
   }
   addEventListener('pointermove', onMove, { passive: true });
-  addEventListener('pointerdown', (e) => { onMove(e); ptr.vu = ptr.vv = 0; if (ptr.over && awake && !hop.on) { boing(.03, .36); blinkNow(); } }, { passive: true });
+  addEventListener('pointerdown', (e) => { onMove(e); ptr.vu = ptr.vv = 0; if (ptr.over && awake && !hop.on) { boing(.03, .36); blinkNow(); flap(2); } }, { passive: true });
   function stamp() {
     tx.fillStyle = 'rgba(128,128,128,.05)'; tx.fillRect(0, 0, 96, 110);
     const sp = Math.hypot(ptr.vu, ptr.vv);
@@ -556,9 +568,12 @@
   const boing = (amp, dur) => { if (RM) return; hop.on = true; hop.t0 = performance.now(); hop.amp = amp; hop.dur = dur; };
   const wiggle = (amp) => { if (!RM) { wig.t0 = performance.now(); wig.amp = amp; } };
   const blinkNow = () => { blinkT = performance.now(); };
+  // flippers: n quick lifts of one or both; the beak: open while a line is being said
+  const flp = { t0: -1e9, n: 0, l: 1, r: 1, a: 0, b: 0 }, FLAPHZ = 2.4; let talkTo = 0, beak = 0;
+  const flap = () => {};   // off: bending one photo did not look right. It comes back with real frames of the pose
   const sayTx = sayEl.firstElementChild; let sayTimer = 0, sayType = 0;
   function say(text, tag, hold = 2800) {
-    clearTimeout(sayTimer); clearInterval(sayType); sayEl.classList.add('on'); let i = 0; sayTx.textContent = '';
+    clearTimeout(sayTimer); clearInterval(sayType); sayEl.classList.add('on'); let i = 0; sayTx.textContent = ''; talkTo = performance.now() + text.length * 62 + 200;
     sayType = setInterval(() => { sayTx.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(sayType); }, RM ? 0 : 26);
     sayTimer = setTimeout(() => sayEl.classList.remove('on'), hold + text.length * 26);
     const log = $('#log'); log.querySelector('.idle')?.remove();
@@ -571,7 +586,7 @@
     earsT = performance.now(); setTimeout(() => { boing(.07, .46); blinkNow(); say('Oh! What was that?', 'what it says in our lab after a bang'); }, 160);
   });
   $('#ask').addEventListener('click', () => { wiggle(.5); say(COARSE ? 'A finger. Hello, finger.' : 'A little arrow. It keeps following me.', 'written for this page'); });
-  function love() { loveT = performance.now(); squintT = loveT; wiggle(1); boing(.04, .4); say('I love you!', 'what it says in our lab after 12 s of petting'); }
+  function love() { loveT = performance.now(); squintT = loveT; wiggle(1); boing(.04, .4); flap(5); say('I love you!', 'what it says in our lab after 12 s of petting'); }
 
   /* ---------- scroll ---------- */
   const go = (q) => scrollTo({ top: q * VH, behavior: RM ? 'auto' : 'smooth' });
@@ -591,55 +606,50 @@
     /* send the email to the list without leaving the page; fall back to a plain post */
     fetch(f.action, { method: 'POST', body: new FormData(f) }).then((r) => r.json()).then((o) => {
       if (!(o && o.success)) throw new Error('not accepted');
-      $('#wait').style.display = 'none'; $('#smallp').style.display = 'none'; const d = $('#done'); d.style.display = 'block'; d.textContent = `Got it. We'll write to ${v} when it's ready.`; $('#pick').style.display = 'none';
+      $('#wait').style.display = 'none'; $('#smallp').style.display = 'none'; const d = $('#done'); d.style.display = 'block'; d.textContent = `Got it. We'll write to ${v} when it's ready.`;
       boing(.08, .5); blinkNow(); setTimeout(() => boing(.05, .4), 620);
     }).catch(() => { btn.disabled = false; f.submit(); });
   });
 
-  /* ---------- one cloud of down, three shapes (from the Soft Matter piece) ---------- */
-  const BM = [{ f: 'b0', w: 728, h: 849, foot: 801, top: 48, cx: 357.07, H: 1 }, { f: 'b1', w: 1070, h: 1098, foot: 1055, top: 43, cx: 540.38, H: .86 }, { f: 'b2', w: 423, h: 607, foot: 564, top: 43, cx: 210.45, H: .92 }];
-  const CHEST = [[0, .5], [-.06, .4], [0, .5]];
+  /* ---------- a cloud of down that gathers into the penguin (from the Soft Matter piece) ---------- */
+  const BM = { w: 451, h: 520, foot: FEET * 520, top: TOP * 520, cx: CXU * 451 };
   let PD = 1, BU = 400, BFY = 600, PN = 0, cloudOK = false, CU = {};
   const g2 = pc.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true });
   function sampleBody(plate, data, m) {
     const c = document.createElement('canvas'); c.width = m.w; c.height = m.h; const x = c.getContext('2d', { willReadFrequently: true });
     x.drawImage(plate, 0, 0, m.w, m.h); const PX = x.getImageData(0, 0, m.w, m.h).data; x.drawImage(data, 0, 0, m.w, m.h); const DX = x.getImageData(0, 0, m.w, m.h).data;
     const M = m.w * m.h, cdf = new Float64Array(M); let acc = 0;
-    for (let i = 0; i < M; i++) { const a = DX[i * 4] / 255; acc += a > .05 ? a * a : 0; cdf[i] = acc; }
+    for (let i = 0; i < M; i++) { const a = DX[i * 4 + 2] / 255; acc += a > .05 ? a * a : 0; cdf[i] = acc; }
     const span = m.foot - m.top, P = new Float32Array(PN * 2), C = new Uint8Array(PN * 3);
     for (let n = 0; n < PN; n++) {
       const u = Math.random() * acc; let lo = 0, hi = M - 1; while (lo < hi) { const mid = (lo + hi) >> 1; if (cdf[mid] < u) lo = mid + 1; else hi = mid; }
-      const k = lo * 4, a = Math.max(DX[k] / 255, .3);
-      P[n * 2] = ((lo % m.w) + Math.random() - m.cx) / span * m.H; P[n * 2 + 1] = (m.foot - ((lo / m.w) | 0) - Math.random()) / span * m.H;
-      C[n * 3] = Math.min(255, PX[k] / a); C[n * 3 + 1] = Math.min(255, PX[k + 1] / a); C[n * 3 + 2] = Math.min(255, PX[k + 2] / a);
+      const k = lo * 4;
+      P[n * 2] = ((lo % m.w) + Math.random() - m.cx) / span; P[n * 2 + 1] = (m.foot - ((lo / m.w) | 0) - Math.random()) / span;
+      C[n * 3] = PX[k]; C[n * 3 + 1] = PX[k + 1]; C[n * 3 + 2] = PX[k + 2];
     }
     return [P, C];
   }
   function initCloud() {
     if (!g2) return; PN = MOB ? 38000 : 90000;
-    const VS = `attribute vec2 p0,p1,p2,r; attribute vec3 c0,c1,c2;
-    uniform float uM,uForm,uT,uPx; uniform vec2 uS,uO,uPtr; varying vec3 vc; varying float va;
+    const VS = `attribute vec2 p0,r; attribute vec3 c0;
+    uniform float uForm,uT,uPx; uniform vec2 uS,uO,uPtr; varying vec3 vc; varying float va;
     void main(){
-      float i=step(1.,uM), f=clamp(uM-i,0.,1.);
-      vec2 a=mix(p0,p1,i), b=mix(p1,p2,i); vec3 ca=mix(c0,c1,i), cb=mix(c1,c2,i);
-      float ff=smoothstep(r.x*.55,r.x*.55+.45,f), fl=sin(ff*3.14159);
-      vec2 pos=mix(a,b,ff);
-      pos+=fl*vec2(sin(uT*1.3+r.y*40.)*.2+(r.x-.5)*.6, .22+.34*r.y+cos(uT*1.1+r.x*30.)*.1);
+      vec2 pos=p0;
       float g=smoothstep(r.y*.6,r.y*.6+.4,uForm);
       vec2 sn=vec2((r.x-.5)*3.4, fract(r.y*7.-uT*.035*(1.+r.x))*2.3-.4);
       pos=mix(sn,pos,g);
       pos+=.005*vec2(sin(uT*1.7+r.x*90.),cos(uT*1.3+r.y*70.));
       vec2 d=pos-uPtr; pos+=normalize(d+1e-4)*.1*exp(-dot(d,d)/.014)*g;
-      vc=mix(mix(ca,cb,ff),vec3(1.,.64,.32),fl*.5)*(.5+.5*g); va=mix(.3,1.,g);
-      gl_Position=vec4(uO+pos*uS,0.,1.); gl_PointSize=uPx*(1.+fl*.7)*(.75+.5*r.y);
+      vc=c0*(.5+.5*g); va=mix(.3,1.,g);
+      gl_Position=vec4(uO+pos*uS,0.,1.); gl_PointSize=uPx*(.75+.5*r.y);
     }`;
     const FS = 'precision mediump float;varying vec3 vc;varying float va;void main(){float a=smoothstep(.5,.18,length(gl_PointCoord-.5))*va;gl_FragColor=vec4(vc*a,a);}';
     const mk = (t, src) => { const s = g2.createShader(t); g2.shaderSource(s, src); g2.compileShader(s); if (!g2.getShaderParameter(s, g2.COMPILE_STATUS)) console.error(g2.getShaderInfoLog(s)); return s; };
     const pr1 = g2.createProgram(); g2.attachShader(pr1, mk(g2.VERTEX_SHADER, VS)); g2.attachShader(pr1, mk(g2.FRAGMENT_SHADER, FS)); g2.linkProgram(pr1); g2.useProgram(pr1);
-    for (const n of ['uM', 'uForm', 'uT', 'uPx', 'uS', 'uO', 'uPtr']) CU[n] = g2.getUniformLocation(pr1, n);
+    for (const n of ['uForm', 'uT', 'uPx', 'uS', 'uO', 'uPtr']) CU[n] = g2.getUniformLocation(pr1, n);
     const attr = (name, arr, size, type, norm) => { const b = g2.createBuffer(); g2.bindBuffer(g2.ARRAY_BUFFER, b); g2.bufferData(g2.ARRAY_BUFFER, arr, g2.STATIC_DRAW); const l = g2.getAttribLocation(pr1, name); g2.enableVertexAttribArray(l); g2.vertexAttribPointer(l, size, type, norm, 0, 0); };
-    Promise.all(BM.flatMap((m) => [load(`assets/${m.f}.jpg`), load(`assets/${m.f}d.png`)])).then((im) => {
-      BM.forEach((m, k) => { const [P, C] = sampleBody(im[k * 2], im[k * 2 + 1], m); attr('p' + k, P, 2, g2.FLOAT, false); attr('c' + k, C, 3, g2.UNSIGNED_BYTE, true); });
+    Promise.all([load('assets/pg.jpg'), load('assets/pgd.png')]).then((im) => {
+      const [P, C] = sampleBody(im[0], im[1], BM); attr('p0', P, 2, g2.FLOAT, false); attr('c0', C, 3, g2.UNSIGNED_BYTE, true);
       const R = new Float32Array(PN * 2); for (let i = 0; i < R.length; i++) R[i] = Math.random(); attr('r', R, 2, g2.FLOAT, false);
       g2.enable(g2.BLEND); g2.blendFunc(g2.ONE, g2.ONE_MINUS_SRC_ALPHA); cloudOK = true;
     }).catch(() => {});
@@ -648,12 +658,14 @@
   /* ---------- the film: four steps on a loop ---------- */
   $('#bars').innerHTML = Array.from({ length: 30 }, (_, i) => `<i style="--i:${i};--h:${(i > 11 && i < 17 ? .7 + Math.random() * .3 : Math.random() * .45).toFixed(2)}"></i>`).join('');
   $('#ringw').insertAdjacentHTML('beforeend', Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join(''));
-  const dots = $$('#ringw i'), sbtn = $$('.steps button'), cards = $$('.pcard'); let fStep = -1, fT0 = 0, dotNow = -1;
+  const dots = $$('#ringw i'), sbtn = $$('.steps button'); let fStep = -1, fT0 = 0, dotNow = -1;
   sbtn.forEach((b, i) => b.addEventListener('click', () => { fT0 = performance.now() - i * 2800; }));
-  $$('#pick button').forEach((b) => b.addEventListener('click', () => { $$('#pick button').forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-checked', o === b); }); wiggle(.5); }));
+  const LINES = ['Hello. I am a penguin.', 'My beak moves when I talk.', 'Ask me what I see.']; let lineN = 0, stageNow = -1;
+  const talk = () => say(LINES[lineN++ % LINES.length], 'written for this page');
+  $('#bTalk').addEventListener('click', talk);
 
   const FACTS = ['Two eyes, 4.45 cm apart.', 'In our lab a bang makes it ask "Oh! What was that?"', 'In our lab it says "I love you!" after 12 seconds of petting. Here it takes about 3.', 'It walks at 6.2 cm per second, on two legs.'];
-  let stepNow = -1, last = performance.now(), walkPh = 0, lastWalkT = 0, soulS = 0;
+  let stepNow = -1, last = performance.now(), walkPh = 0, lastWalkT = 0;
 
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -664,7 +676,7 @@
     for (const c of chs) { const o = Math.min(seg(p, c.a, c.a + .22), 1 - seg(p, c.b - .2, c.b)); c.el.style.opacity = o; c.el.classList.toggle('live', o > .6); if (!c.el.classList.contains('nightc') && !c.el.classList.contains('insidec')) c.el.style.transform = `translateY(${(1 - sm(seg(p, c.a, c.a + .3))) * 26}px)`; }
 
     // waking and falling asleep again
-    if (!awake && p > 1.0) { awake = true; setTimeout(blinkNow, 700); setTimeout(blinkNow, 1050); setTimeout(() => boing(.035, .4), 500); }
+    if (!awake && p > 1.0) { awake = true; setTimeout(blinkNow, 700); setTimeout(blinkNow, 1050); setTimeout(() => boing(.035, .4), 500); setTimeout(() => flap(2), 900); }
     if (awake && p < .72) awake = false;
     sleep = clamp(sleep + (awake ? -dt / .55 : dt / .9));
 
@@ -687,16 +699,18 @@
     walkPh += Math.abs(walkT - lastWalkT) * 46; lastWalkT = walkT;
     if (walking) { rot += Math.sin(walkPh) * 5.5; hy -= Math.abs(Math.sin(walkPh)) * .012 * hh * VH * 3; }
     const X = cx * VW - CW0 * CXU, Y = fy * VH - CH0 * FEET + hy;
-    const pgO = p < 10 ? 1 - seg(p, 8.45, 8.7) : seg(p, 15.55, 15.7);
+    const stage = p > 10 && p < 12.9, stO = stage ? ss(p, 11.0, 11.22) : 0;
+    const pgO = p < 10 ? 1 - seg(p, 8.45, 8.7) : p < 13 ? stO : seg(p, 14.25, 14.4);
+    pg.style.zIndex = sayEl.style.zIndex = stage ? 10 : ''; sayEl.classList.toggle('lt', stage);
     pgLive = pgO > .5;
     pg.style.opacity = pgO; pg.style.visibility = pgO > 0 ? 'visible' : 'hidden';
     pg.style.transform = `translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${(sc * (2 - sq)).toFixed(4)},${(sc * sq).toFixed(4)})`;
     pg.style.filter = p > 6.2 && p < 8 ? `blur(${((1 - ss(p, 6.6, 7.6)) * 1.6).toFixed(2)}px)` : 'none';
     rect = pg.getBoundingClientRect();
-    const bw = hh * VH * .78, uDusk = p < 10 ? ss(p, 6.0, 6.75) : 0, uNight = 1 - ss(p, .72, 1.4);
+    const bw = hh * VH * .78, uDusk = p < 10 ? ss(p, 6.0, 6.75) : stage ? .8 : 0, uNight = 1 - ss(p, .72, 1.4);
     shadow.style.width = bw + 'px'; shadow.style.height = bw * .2 + 'px';
     shadow.style.transform = `translate3d(${(cx * VW - bw / 2).toFixed(1)}px,${(fy * VH - bw * .115).toFixed(1)}px,0)`;
-    shadow.style.opacity = pgO * (p > 10 ? 0 : lerp(.42 * (1 - uNight), .85, uDusk)) * (1 + hy / (VH * .2));
+    shadow.style.opacity = pgO * (p > 10 ? 0 : lerp(.42 * (1 - uNight), .85, stage ? 0 : uDusk)) * (1 + hy / (VH * .2));
 
     ember0.style.opacity = (uNight * pgO * (.5 + .22 * Math.sin(t * 1.15))).toFixed(3);
     if (uNight > 0) ember0.style.transform = `translate(${(rect.left + rect.width * .4854).toFixed(1)}px,${(rect.top + rect.height * .62).toFixed(1)}px) scale(${(rect.height * .42 / 180).toFixed(3)})`;
@@ -715,6 +729,11 @@
     stir = clamp(stir + (onFace ? dt / .7 : -dt / .5));
     const lidv = Math.max(sleep * (1 - .42 * sm(stir)), blink, squint, petting * .35);
     const breath = Math.sin(t * (awake ? 1.9 : 1.15)) * (awake ? 1 : 1.6);
+    // flippers and beak
+    const fk = (now - flp.t0) / 1000 * FLAPHZ, fv = fk < flp.n ? .5 - .5 * Math.cos(fk * 6.2832) : 0;
+    flp.a = lerp(flp.a, fv * flp.l, 1 - Math.pow(1e-7, dt)); flp.b = lerp(flp.b, fv * flp.r, 1 - Math.pow(1e-7, dt));
+    const bkT = now < talkTo && !RM ? (.3 + .7 * Math.abs(Math.sin(t * 10.5))) * (.65 + .35 * Math.sin(t * 4.3 + 1)) : 0;
+    beak = lerp(beak, bkT, 1 - Math.pow(1e-6, dt));
 
     // petting
     stamp();
@@ -725,7 +744,7 @@
     if (glOK && ready && pgO > 0) {
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texTouch); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tc);
       gl.uniform2f(U.uLook, look.x, look.y); gl.uniform2f(U.uLight, (light.x * VW - rect.left) / rect.width, (light.y * VH - rect.top) / rect.height);
-      gl.uniform1f(U.uBreath, RM ? 0 : breath); gl.uniform1f(U.uLid, lidv); gl.uniform1f(U.uNight, uNight); gl.uniform1f(U.uDusk, uDusk);
+      gl.uniform1f(U.uBreath, RM ? 0 : breath); gl.uniform1f(U.uLid, lidv); gl.uniform1f(U.uBeak, beak); gl.uniform2f(U.uFlap, flp.a, flp.b); gl.uniform1f(U.uNight, uNight); gl.uniform1f(U.uDusk, uDusk);
       gl.uniform1f(U.uTorch, .62 * Math.max(VW, VH) * .26 / rect.height * 2.2);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -774,7 +793,7 @@
     }
 
     // speech bubble and speed chip follow it
-    sayEl.style.left = (rect.left + rect.width * .62) + 'px'; sayEl.style.top = (rect.top + rect.height * .1) + 'px';
+    sayEl.style.left = (rect.left + rect.width * (stage ? .86 : .62)) + 'px'; sayEl.style.top = (rect.top + rect.height * (stage ? .2 : .1)) + 'px';
     if (!pgLive) sayEl.classList.remove('on');
     chip.style.opacity = Math.min(seg(p, 6.9, 7.1), 1 - seg(p, 8.3, 8.45)); chip.style.transform = `translate(${(rect.left + rect.width * .78).toFixed(0)}px,${(rect.top + rect.height * .2).toFixed(0)}px)`;
 
@@ -802,23 +821,21 @@
       $$('.co').forEach((c) => c.classList.toggle('on', p > 9.05 && s > +c.dataset.x)); $('#dim').style.opacity = .55 * seg(p, 9.0, 9.2);
     }
 
-    // one mind, any body: the down takes three shapes and the mind moves between them
+    // the stage: the down gathers into the penguin, then it talks, then it flaps
     const boT = ss(p, 10.45, 10.8), boOn = boT > 0 && p < 12.9; bodies.style.visibility = boOn ? 'visible' : 'hidden';
     if (boOn) {
       bodies.style.clipPath = boT >= 1 ? 'none' : `inset(0 0 0 ${((1 - boT) * 100).toFixed(2)}%)`;
-      const target = ss(p, 11.3, 11.7) + ss(p, 12.0, 12.4); soulS = RM ? target : lerp(soulS, target, 1 - Math.pow(.004, dt));
-      const form = ss(p, 10.55, 11.1), i = Math.min(1, Math.floor(soulS)), f = soulS - i, ef = sm(seg(f, 0, .7)), arc = Math.sin(ef * Math.PI);
-      const chx = lerp(CHEST[i][0] * BM[i].H, CHEST[i + 1][0] * BM[i + 1].H, ef), chy = lerp(CHEST[i][1] * BM[i].H, CHEST[i + 1][1] * BM[i + 1].H, ef) + arc * .5;
-      soul.style.opacity = form; soul.style.transform = `translate(${(VW / 2 + chx * BU).toFixed(1)}px,${(BFY - chy * BU + Math.sin(t * 2) * 3).toFixed(1)}px) scale(${(BU / 400 * (.85 + .6 * arc + .05 * Math.sin(t * 3))).toFixed(3)})`;
-      const act = Math.round(soulS); $$('.tag').forEach((el, k) => el.classList.toggle('on', k === act));
+      const form = ss(p, 10.55, 11.1), sn = p < 11.25 ? 0 : 1;
+      if (sn !== stageNow) { if (sn === 1 && stageNow < 1) talk(); stageNow = sn; }
+      $('#tags').style.opacity = stO; $('#blow').style.opacity = 1 - stO; pc.style.opacity = 1 - stO;
       if (cloudOK) {
         g2.viewport(0, 0, pc.width, pc.height); g2.clearColor(0, 0, 0, 0); g2.clear(g2.COLOR_BUFFER_BIT);
-        g2.uniform1f(CU.uM, soulS); g2.uniform1f(CU.uForm, form); g2.uniform1f(CU.uT, RM ? 0 : t); g2.uniform1f(CU.uPx, Math.sqrt(BU * BU * .5 / PN) * 2.5 * PD);
+        g2.uniform1f(CU.uForm, form); g2.uniform1f(CU.uT, RM ? 0 : t); g2.uniform1f(CU.uPx, Math.sqrt(BU * BU * .5 / PN) * 2.5 * PD);
         g2.uniform2f(CU.uS, BU / VW * 2, BU / VH * 2); g2.uniform2f(CU.uO, 0, 1 - BFY / VH * 2);
-        g2.uniform2f(CU.uPtr, idle ? 9 : (ptr.x * VW - VW / 2) / BU, idle ? 9 : (BFY - ptr.y * VH) / BU);
+        g2.uniform2f(CU.uPtr, idle || stO > .5 ? 9 : (ptr.x * VW - VW / 2) / BU, idle || stO > .5 ? 9 : (BFY - ptr.y * VH) / BU);
         g2.drawArrays(g2.POINTS, 0, PN);
       }
-    }
+    } else stageNow = -1;
 
     // the film: a small screen that grows until it is the whole window
     const fiT = ss(p, 12.5, 12.85), fiOn = fiT > 0 && p < 14.45; filmc.style.visibility = fiOn ? 'visible' : 'hidden';
@@ -833,20 +850,17 @@
       const dn = st === 2 ? (ft - st < .62 ? Math.floor(now / 110) % 24 : 7) : -1; if (dn !== dotNow) { dotNow = dn; dots.forEach((d, k) => d.classList.toggle('on', k === dn)); }
     }
 
-    // carried: three cards slide in and straighten
-    const peT = ss(p, 14.05, 14.4), peOn = peT > 0 && p < 16.25; people.style.visibility = peOn ? 'visible' : 'hidden';
+    // a cream cover wipes over the film, then opens from below onto the waitlist
+    const peT = ss(p, 14.05, 14.4), peOn = peT > 0 && p < 14.95; people.style.visibility = peOn ? 'visible' : 'hidden';
     if (peOn) {
       people.style.clipPath = peT >= 1 ? 'none' : `inset(0 0 0 ${((1 - peT) * 100).toFixed(2)}%)`;
-      const e = ss(p, 15.7, 16.2), m = e > 0 ? `radial-gradient(circle ${(e * 1.2 * Math.hypot(VW, VH)).toFixed(1)}px at 50% 100%, transparent 99.6%, #000 100%)` : 'none';
+      const e = ss(p, 14.4, 14.9), m = e > 0 ? `radial-gradient(circle ${(e * 1.2 * Math.hypot(VW, VH)).toFixed(1)}px at 50% 100%, transparent 99.6%, #000 100%)` : 'none';
       people.style.webkitMaskImage = m; people.style.maskImage = m;
-      const s = ss(p, 14.15, 15.3), rw = prow.offsetWidth, x1 = MOB ? VW * .94 - rw : (VW - rw) / 2;
-      prow.style.transform = `translate(${lerp(VW * 1.02, x1, s).toFixed(1)}px,-50%)`;
-      cards.forEach((c, k) => { c.style.transform = `translateY(${((1 - s) * (k - 1) * 60 + Math.sin(t * .9 + k * 2) * 5).toFixed(1)}px) rotate(${((1 - s) * [-6, 4, 8][k]).toFixed(2)}deg)`; });
     }
 
     // the waitlist, uncovered from below
-    const soOn = p > 15.5; soon.style.visibility = soOn ? 'visible' : 'hidden'; soon.style.clipPath = 'none';
-    mark.style.opacity = soOn ? 1 : 0; mark.style.transform = `translate(-50%, ${((1 - ss(p, 15.9, 16.5)) * 40).toFixed(2)}%)`;
+    const soOn = p > 14.2; soon.style.visibility = soOn ? 'visible' : 'hidden'; soon.style.clipPath = 'none';
+    mark.style.opacity = soOn ? 1 : 0; mark.style.transform = `translate(-50%, ${((1 - ss(p, 14.6, 15.2)) * 40).toFixed(2)}%)`;
 
     $$('#nav .lk').forEach((b) => { const q = +b.dataset.go; b.classList.toggle('on', Math.abs(p - q) < (q < 5 ? 1.7 : .9) && (q > 5 || p < 5.8)); });
     setHash();
